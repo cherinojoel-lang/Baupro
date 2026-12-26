@@ -30,15 +30,15 @@ async function getAdminAndCompany() {
 }
 
 export async function removeMember(profileId: string) {
-  const { admin } = await getAdminAndCompany()
-  const { error } = await admin.from('profiles').update({ company_id: null, role: 'employee' }).eq('id', profileId)
+  const { admin, companyId } = await getAdminAndCompany()
+  const { error } = await admin.from('profiles').update({ company_id: null, role: 'employee' }).eq('id', profileId).eq('company_id', companyId)
   if (error) throw new Error(error.message)
   revalidatePath('/dashboard/team')
 }
 
 export async function changeRole(profileId: string, newRole: string) {
-  const { admin } = await getAdminAndCompany()
-  const { error } = await admin.from('profiles').update({ role: newRole }).eq('id', profileId)
+  const { admin, companyId } = await getAdminAndCompany()
+  const { error } = await admin.from('profiles').update({ role: newRole }).eq('id', profileId).eq('company_id', companyId)
   if (error) throw new Error(error.message)
   revalidatePath('/dashboard/team')
 }
